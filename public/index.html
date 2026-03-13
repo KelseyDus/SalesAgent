@@ -1,0 +1,1086 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Oswald Marketing — Sales Proposal Agent</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --ow-primary: #0d8cc3;
+    --ow-primary-dark: #0a72a0;
+    --ow-accent: #b5e9f6;
+    --ow-navy: #2b3386;
+    --ow-dark: #021233;
+    --ow-white: #ffffff;
+    --ow-light: #f0f9fd;
+    --ow-light2: #e3f5fc;
+    --ow-border: #c8e8f5;
+    --ow-text: #021233;
+    --ow-muted: #5a6a8a;
+    --radius: 8px;
+    --radius-lg: 12px;
+  }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+    background: #f4f7fb;
+    min-height: 100vh;
+    color: var(--ow-text);
+  }
+
+  /* ── Layout ── */
+  .page {
+    max-width: 780px;
+    margin: 0 auto;
+    padding: 32px 16px 60px;
+  }
+
+  /* ── Shell ── */
+  .shell {
+    background: #fff;
+    border: 1px solid var(--ow-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 2px 16px rgba(2,18,51,0.07);
+  }
+
+  /* ── Header ── */
+  .hdr {
+    background: var(--ow-dark);
+    padding: 14px 22px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .hdr-brand { display: flex; align-items: center; gap: 10px; }
+  .hdr-logo {
+    width: 34px; height: 34px; border-radius: 7px;
+    background: var(--ow-primary);
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 600; font-size: 12px; color: #fff; letter-spacing: 0.5px;
+  }
+  .hdr-name { color: #fff; font-size: 14px; font-weight: 500; }
+  .hdr-sub { color: rgba(255,255,255,0.4); font-size: 11px; margin-top: 1px; }
+
+  .step-pills { display: flex; gap: 5px; }
+  .step-pill {
+    height: 4px; width: 22px; border-radius: 2px;
+    background: rgba(255,255,255,0.15); transition: background 0.2s;
+  }
+  .step-pill.active { background: var(--ow-primary); }
+  .step-pill.done { background: rgba(13,140,195,0.45); }
+
+  /* ── Tab bar ── */
+  .tab-bar {
+    display: flex;
+    border-bottom: 1px solid var(--ow-border);
+    background: var(--ow-light);
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .tab-bar::-webkit-scrollbar { display: none; }
+  .tab {
+    padding: 9px 15px; font-size: 12px; color: var(--ow-muted);
+    border-right: 1px solid var(--ow-border); white-space: nowrap;
+    font-weight: 500; flex-shrink: 0;
+  }
+  .tab.active {
+    color: var(--ow-primary); background: #fff;
+    border-bottom: 2px solid var(--ow-primary);
+  }
+  .tab.done { color: var(--ow-navy); }
+
+  /* ── Body / Steps ── */
+  .body { padding: 24px; }
+
+  .step-panel { display: none; }
+  .step-panel.active { display: block; }
+
+  .step-title { font-size: 17px; font-weight: 500; color: var(--ow-dark); margin-bottom: 18px; }
+
+  /* ── Form fields ── */
+  .field-group { margin-bottom: 13px; }
+  .field-label { display: block; font-size: 12px; color: var(--ow-muted); margin-bottom: 4px; font-weight: 500; }
+
+  input[type="text"],
+  input[type="email"],
+  textarea,
+  select {
+    width: 100%;
+    font-family: inherit;
+    font-size: 13px;
+    color: var(--ow-text);
+    background: #fff;
+    border: 1px solid var(--ow-border);
+    border-radius: var(--radius);
+    padding: 8px 11px;
+    outline: none;
+    transition: border-color 0.15s;
+    appearance: none;
+  }
+  input:focus, textarea:focus, select:focus { border-color: var(--ow-primary); }
+  textarea { resize: vertical; line-height: 1.6; }
+
+  .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; }
+
+  /* ── Service chips ── */
+  .chip-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-bottom: 13px; }
+  .chip {
+    border: 1px solid var(--ow-border); border-radius: var(--radius);
+    padding: 8px 6px; font-size: 12px; color: var(--ow-muted);
+    cursor: pointer; text-align: center; background: var(--ow-light);
+    transition: all 0.15s; user-select: none;
+  }
+  .chip.sel {
+    border-color: var(--ow-primary);
+    background: var(--ow-light2);
+    color: var(--ow-navy);
+    font-weight: 500;
+  }
+
+  /* ── Tiers ── */
+  .tier {
+    display: flex; align-items: center; justify-content: space-between;
+    border: 1px solid var(--ow-border); border-radius: var(--radius);
+    padding: 10px 13px; margin-bottom: 7px; cursor: pointer;
+    background: var(--ow-light); transition: all 0.15s;
+  }
+  .tier.sel { border-color: var(--ow-primary); background: var(--ow-light2); }
+  .tier-name { font-size: 13px; font-weight: 500; color: var(--ow-dark); }
+  .tier-sub { font-size: 11px; color: var(--ow-muted); margin-top: 2px; }
+  .tier-price { font-size: 13px; font-weight: 500; color: var(--ow-muted); }
+  .tier.sel .tier-price { color: var(--ow-primary); }
+
+  /* ── Competitor section ── */
+  .comp-search-bar { display: flex; gap: 8px; margin-bottom: 12px; }
+  .comp-search-bar input { flex: 1; }
+
+  .btn-search {
+    padding: 8px 14px; font-size: 12px; font-family: inherit;
+    background: var(--ow-primary); color: #fff; border: none;
+    border-radius: var(--radius); cursor: pointer; font-weight: 500; white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .btn-search:hover { background: var(--ow-primary-dark); }
+  .btn-search:disabled { opacity: 0.5; cursor: default; }
+
+  .searching-indicator {
+    text-align: center; padding: 18px; color: var(--ow-muted); font-size: 13px; display: none;
+  }
+  .search-spinner {
+    width: 18px; height: 18px;
+    border: 2px solid var(--ow-border); border-top-color: var(--ow-primary);
+    border-radius: 50%; animation: spin 0.7s linear infinite;
+    display: inline-block; margin-right: 8px; vertical-align: middle;
+  }
+
+  .comp-card {
+    border: 1px solid var(--ow-border); border-radius: var(--radius);
+    padding: 10px 13px; margin-bottom: 7px; background: var(--ow-light);
+  }
+  .comp-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+  .comp-card-name { font-size: 13px; font-weight: 500; color: var(--ow-dark); }
+  .comp-badge { font-size: 10px; padding: 2px 9px; border-radius: 10px; font-weight: 500; }
+  .comp-badge.strong { background: #fde8e8; color: #9b2c2c; }
+  .comp-badge.moderate { background: #fef3cd; color: #856404; }
+  .comp-badge.weak { background: #d4edda; color: #155724; }
+  .comp-card-text { font-size: 12px; color: var(--ow-muted); line-height: 1.55; }
+
+  .manual-comp { display: flex; gap: 8px; margin-bottom: 7px; }
+  .manual-comp input { flex: 1; }
+
+  .btn-add-comp {
+    padding: 8px 13px; font-size: 12px; font-family: inherit;
+    border: 1px solid var(--ow-border); border-radius: var(--radius);
+    background: #fff; color: var(--ow-navy); cursor: pointer; font-weight: 500;
+    white-space: nowrap; transition: background 0.15s;
+  }
+  .btn-add-comp:hover { background: var(--ow-light); }
+
+  .manual-item {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 7px 10px; background: var(--ow-light);
+    border-radius: var(--radius); margin-bottom: 5px; font-size: 12px;
+  }
+  .manual-item-remove {
+    color: var(--ow-muted); cursor: pointer; padding: 0 4px; font-size: 16px; line-height: 1;
+  }
+  .manual-item-remove:hover { color: #c00; }
+
+  /* ── Actions ── */
+  .actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 20px; }
+
+  .btn-back {
+    padding: 9px 18px; font-size: 13px; font-family: inherit;
+    border: 1px solid var(--ow-border); border-radius: var(--radius);
+    background: #fff; color: var(--ow-muted); cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-back:hover { background: var(--ow-light); }
+
+  .btn-next {
+    padding: 9px 20px; font-size: 13px; font-family: inherit;
+    background: var(--ow-dark); color: #fff; border: none;
+    border-radius: var(--radius); cursor: pointer; font-weight: 500;
+    transition: opacity 0.15s;
+  }
+  .btn-next:hover { opacity: 0.88; }
+
+  .btn-gen {
+    padding: 9px 22px; font-size: 13px; font-family: inherit;
+    background: var(--ow-primary); color: #fff; border: none;
+    border-radius: var(--radius); cursor: pointer; font-weight: 500;
+    transition: background 0.15s;
+  }
+  .btn-gen:hover { background: var(--ow-primary-dark); }
+
+  /* ── Generating state ── */
+  .gen-state {
+    display: none; text-align: center; padding: 72px 24px; background: #fff;
+  }
+  .gen-state.vis { display: block; }
+  .gen-spinner {
+    width: 32px; height: 32px;
+    border: 3px solid var(--ow-border); border-top-color: var(--ow-primary);
+    border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 14px;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .gen-lbl { font-size: 15px; color: var(--ow-dark); font-weight: 500; }
+  .gen-sub { font-size: 12px; color: var(--ow-muted); margin-top: 4px; }
+
+  /* ── Result area ── */
+  .result-area { display: none; padding: 24px; background: #f4f7fb; }
+  .result-area.vis { display: block; }
+
+  .export-bar {
+    display: flex; gap: 8px; justify-content: space-between;
+    align-items: center; margin-bottom: 16px;
+  }
+  .btn-new {
+    padding: 8px 16px; font-size: 12px; font-family: inherit;
+    border: 1px solid var(--ow-border); border-radius: var(--radius);
+    background: #fff; color: var(--ow-muted); cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-new:hover { background: var(--ow-light); }
+
+  .export-btns { display: flex; gap: 7px; }
+  .btn-exp {
+    padding: 8px 16px; font-size: 12px; font-family: inherit;
+    border: 1px solid var(--ow-border); border-radius: var(--radius);
+    background: #fff; color: var(--ow-dark); cursor: pointer; font-weight: 500;
+    transition: background 0.15s;
+  }
+  .btn-exp:hover { background: var(--ow-light); }
+  .btn-exp.primary {
+    background: var(--ow-primary); color: #fff; border-color: var(--ow-primary);
+  }
+  .btn-exp.primary:hover { background: var(--ow-primary-dark); }
+
+  /* ── Proposal document ── */
+  .proposal-doc {
+    background: #fff;
+    border: 1px solid var(--ow-border);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(2,18,51,0.08);
+  }
+
+  .prop-header {
+    background: var(--ow-dark); padding: 26px 30px;
+    display: flex; justify-content: space-between; align-items: flex-start;
+  }
+  .prop-prep { font-size: 10px; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 1.2px; margin-bottom: 4px; }
+  .prop-client { font-size: 22px; font-weight: 500; color: #fff; }
+  .prop-tag {
+    display: inline-block; margin-top: 8px;
+    background: var(--ow-primary); color: #fff;
+    font-size: 10px; font-weight: 500; padding: 3px 12px;
+    border-radius: 20px; letter-spacing: 0.5px;
+  }
+  .prop-meta { text-align: right; font-size: 11px; color: rgba(255,255,255,0.4); line-height: 1.8; }
+
+  .prop-accent-bar { height: 4px; background: linear-gradient(90deg, var(--ow-primary), var(--ow-navy)); }
+
+  .prop-body { padding: 28px 30px; }
+
+  .prop-section { margin-bottom: 24px; }
+  .prop-sec-title {
+    font-size: 10px; font-weight: 600; color: var(--ow-primary);
+    text-transform: uppercase; letter-spacing: 1.3px;
+    border-bottom: 1px solid var(--ow-border); padding-bottom: 6px; margin-bottom: 12px;
+  }
+  .prop-text { font-size: 13px; color: var(--ow-text); line-height: 1.78; }
+
+  .tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    background: var(--ow-light2); border: 1px solid var(--ow-border);
+    color: var(--ow-navy); font-size: 11px; font-weight: 500;
+    padding: 3px 12px; border-radius: 20px;
+  }
+
+  .check-row {
+    display: flex; align-items: flex-start; gap: 10px;
+    padding: 8px 0; border-bottom: 1px solid #f0f5fb;
+    font-size: 13px; color: var(--ow-text);
+  }
+  .check-row:last-child { border-bottom: none; }
+  .check-dot {
+    width: 18px; height: 18px; border-radius: 50%;
+    background: var(--ow-light2); border: 1px solid var(--ow-border);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0; margin-top: 2px;
+  }
+  .check-dot::after {
+    content: ''; width: 7px; height: 7px; border-radius: 50%;
+    background: var(--ow-primary); display: block;
+  }
+
+  .inv-row {
+    display: flex; justify-content: space-between;
+    font-size: 13px; color: var(--ow-text);
+    padding: 8px 0; border-bottom: 1px solid #f0f5fb;
+  }
+  .inv-row:last-child { border-bottom: none; }
+  .inv-total {
+    background: var(--ow-light2); border-radius: var(--radius);
+    padding: 11px 14px; margin-top: 6px;
+    display: flex; justify-content: space-between;
+    font-size: 14px; font-weight: 600; color: var(--ow-dark);
+  }
+
+  .comp-analysis-wrap { background: var(--ow-light); border-radius: var(--radius); padding: 14px; }
+  .comp-analysis-row {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    padding: 8px 0; border-bottom: 1px solid var(--ow-border);
+  }
+  .comp-analysis-row:last-child { border-bottom: none; }
+  .comp-row-name { font-size: 13px; font-weight: 500; color: var(--ow-dark); }
+  .comp-row-insight { font-size: 12px; color: var(--ow-muted); margin-top: 2px; max-width: 420px; line-height: 1.5; }
+
+  .next-num {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--ow-primary); color: #fff;
+    font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+
+  .closing-box {
+    background: var(--ow-dark); border-radius: var(--radius);
+    padding: 18px 22px; margin-top: 8px;
+  }
+  .closing-text { font-size: 13px; color: rgba(255,255,255,0.82); font-style: italic; line-height: 1.65; }
+  .closing-sig { font-size: 11px; color: var(--ow-accent); margin-top: 8px; font-weight: 500; }
+
+  .prop-footer {
+    background: var(--ow-dark); padding: 14px 30px;
+    display: flex; justify-content: space-between; align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.05);
+  }
+  .footer-brand { font-size: 12px; color: rgba(255,255,255,0.35); }
+  .footer-contact { font-size: 11px; color: rgba(255,255,255,0.25); }
+
+  /* ── Responsive ── */
+  @media (max-width: 560px) {
+    .row2 { grid-template-columns: 1fr; }
+    .chip-grid { grid-template-columns: repeat(2, 1fr); }
+    .prop-header { flex-direction: column; gap: 12px; }
+    .prop-meta { text-align: left; }
+    .export-bar { flex-direction: column; align-items: flex-start; gap: 10px; }
+    .export-btns { width: 100%; }
+    .btn-exp { flex: 1; text-align: center; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="shell">
+
+    <!-- Header -->
+    <div class="hdr">
+      <div class="hdr-brand">
+        <div class="hdr-logo">OM</div>
+        <div>
+          <div class="hdr-name">Oswald Marketing</div>
+          <div class="hdr-sub">Sales Proposal Agent</div>
+        </div>
+      </div>
+      <div class="step-pills" id="pills">
+        <div class="step-pill active"></div>
+        <div class="step-pill"></div>
+        <div class="step-pill"></div>
+        <div class="step-pill"></div>
+        <div class="step-pill"></div>
+        <div class="step-pill"></div>
+      </div>
+    </div>
+
+    <!-- Tab bar -->
+    <div class="tab-bar" id="tabBar">
+      <div class="tab active">1. Client</div>
+      <div class="tab">2. Services</div>
+      <div class="tab">3. Goals</div>
+      <div class="tab">4. Competitors</div>
+      <div class="tab">5. Budget</div>
+      <div class="tab">6. Finalize</div>
+    </div>
+
+    <!-- Form area -->
+    <div id="formArea">
+
+      <!-- Step 1: Client Info -->
+      <div class="body step-panel active" id="step1">
+        <div class="step-title">Client information</div>
+        <div class="row2">
+          <div class="field-group">
+            <label class="field-label">Client / company name</label>
+            <input type="text" id="clientName" placeholder="e.g. Acme Roofing Co." />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Primary contact name</label>
+            <input type="text" id="contactName" placeholder="e.g. Sarah Johnson" />
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field-group">
+            <label class="field-label">Contact email</label>
+            <input type="email" id="contactEmail" placeholder="sarah@acme.com" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Industry / niche</label>
+            <input type="text" id="industry" placeholder="e.g. Home services, Legal" />
+          </div>
+        </div>
+        <div class="row2">
+          <div class="field-group">
+            <label class="field-label">Business location</label>
+            <input type="text" id="location" placeholder="e.g. Evansville, IN" />
+          </div>
+          <div class="field-group">
+            <label class="field-label">Website (optional)</label>
+            <input type="text" id="website" placeholder="e.g. acmeroofing.com" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-next" onclick="goStep(2)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Services -->
+      <div class="body step-panel" id="step2">
+        <div class="step-title">Services to propose</div>
+        <div class="chip-grid" id="serviceGrid">
+          <div class="chip" onclick="toggleChip(this)" data-v="PPC Advertising">PPC Advertising</div>
+          <div class="chip" onclick="toggleChip(this)" data-v="SEO">SEO</div>
+          <div class="chip" onclick="toggleChip(this)" data-v="Content Marketing">Content Marketing</div>
+          <div class="chip" onclick="toggleChip(this)" data-v="Social Media">Social Media</div>
+          <div class="chip" onclick="toggleChip(this)" data-v="Email Marketing">Email Marketing</div>
+          <div class="chip" onclick="toggleChip(this)" data-v="Website Design">Website Design</div>
+          <div class="chip" onclick="toggleChip(this)" data-v="Local SEO">Local SEO</div>
+          <div class="chip" onclick="toggleChip(this)" data-v="Reputation Management">Reputation Mgmt</div>
+          <div class="chip" onclick="toggleChip(this)" data-v="Analytics & Reporting">Analytics & Reporting</div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Additional service notes</label>
+          <textarea id="serviceNotes" rows="2" placeholder="e.g. Focus on Google LSA, conquest campaigns..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn-back" onclick="goStep(1)">← Back</button>
+          <button class="btn-next" onclick="goStep(3)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 3: Goals -->
+      <div class="body step-panel" id="step3">
+        <div class="step-title">Pain points & goals</div>
+        <div class="field-group">
+          <label class="field-label">What problems is this client trying to solve?</label>
+          <textarea id="painPoints" rows="3" placeholder="e.g. Low online visibility, losing leads to competitors, no clear ROI on ad spend..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Primary goals</label>
+          <textarea id="goals" rows="3" placeholder="e.g. Generate 20+ leads/month, rank #1 locally, grow brand awareness..."></textarea>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Opportunity context</label>
+          <textarea id="context" rows="2" placeholder="e.g. Referral, currently with competitor, new business launch..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn-back" onclick="goStep(2)">← Back</button>
+          <button class="btn-next" onclick="goStep(4)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 4: Competitors -->
+      <div class="body step-panel" id="step4">
+        <div class="step-title">Competitor analysis</div>
+        <div class="comp-search-bar">
+          <input type="text" id="compSearchInput" placeholder="e.g. roofing companies Evansville IN" />
+          <button class="btn-search" id="compSearchBtn" onclick="searchCompetitors()">Search web</button>
+        </div>
+        <div class="searching-indicator" id="searchingIndicator">
+          <span class="search-spinner"></span> Researching competitors...
+        </div>
+        <div id="compResults"></div>
+
+        <div style="font-size:11px;color:var(--ow-muted);margin-bottom:8px;font-weight:500;margin-top:4px;">Add competitor manually</div>
+        <div class="manual-comp">
+          <input type="text" id="manualCompName" placeholder="Competitor name" />
+          <input type="text" id="manualCompNotes" placeholder="Notes (optional)" />
+          <button class="btn-add-comp" onclick="addManualComp()">+ Add</button>
+        </div>
+        <div id="manualCompList"></div>
+
+        <div class="actions">
+          <button class="btn-back" onclick="goStep(3)">← Back</button>
+          <button class="btn-next" onclick="goStep(5)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 5: Budget -->
+      <div class="body step-panel" id="step5">
+        <div class="step-title">Budget & timeline</div>
+        <div id="tiers">
+          <div class="tier" onclick="selTier(this,'Starter','1,500–2,500','Core channels, monthly reporting')">
+            <div><div class="tier-name">Starter</div><div class="tier-sub">Core channels, monthly reporting</div></div>
+            <div class="tier-price">$1,500 – $2,500/mo</div>
+          </div>
+          <div class="tier" onclick="selTier(this,'Growth','3,000–5,000','Multi-channel, bi-weekly strategy')">
+            <div><div class="tier-name">Growth</div><div class="tier-sub">Multi-channel, bi-weekly strategy</div></div>
+            <div class="tier-price">$3,000 – $5,000/mo</div>
+          </div>
+          <div class="tier" onclick="selTier(this,'Accelerator','6,000–10,000','Full-funnel, dedicated team')">
+            <div><div class="tier-name">Accelerator</div><div class="tier-sub">Full-funnel, dedicated team</div></div>
+            <div class="tier-price">$6,000 – $10,000/mo</div>
+          </div>
+          <div class="tier" onclick="selTier(this,'Custom','Custom','Tailored engagement')">
+            <div><div class="tier-name">Custom</div><div class="tier-sub">Tailored engagement</div></div>
+            <div class="tier-price">Custom</div>
+          </div>
+        </div>
+        <div class="row2" style="margin-top:13px;">
+          <div class="field-group">
+            <label class="field-label">Contract length</label>
+            <select id="contractLength">
+              <option>Month-to-month</option>
+              <option>3-month pilot</option>
+              <option selected>6-month agreement</option>
+              <option>12-month agreement</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Target start date</label>
+            <input type="text" id="startDate" placeholder="e.g. April 1, 2026 or ASAP" />
+          </div>
+        </div>
+        <div class="actions">
+          <button class="btn-back" onclick="goStep(4)">← Back</button>
+          <button class="btn-next" onclick="goStep(6)">Continue →</button>
+        </div>
+      </div>
+
+      <!-- Step 6: Finalize -->
+      <div class="body step-panel" id="step6">
+        <div class="step-title">Finalize proposal</div>
+        <div class="field-group">
+          <label class="field-label">Key deliverables to highlight</label>
+          <textarea id="deliverables" rows="3" placeholder="e.g. Monthly dashboard, Google Ads management, 4 blog posts/month, weekly rank tracking..."></textarea>
+        </div>
+        <div class="row2">
+          <div class="field-group">
+            <label class="field-label">Proposal tone</label>
+            <select id="toneSelect">
+              <option value="confident and consultative">Confident & consultative</option>
+              <option value="warm and relationship-focused">Warm & relationship-focused</option>
+              <option value="bold and results-driven">Bold & results-driven</option>
+              <option value="technical and data-forward">Technical & data-forward</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label class="field-label">Proposal author name</label>
+            <input type="text" id="authorName" placeholder="e.g. Jake Oswald" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label class="field-label">Final notes for the agent</label>
+          <textarea id="finalNotes" rows="2" placeholder="e.g. Emphasize local expertise, reference a case study..."></textarea>
+        </div>
+        <div class="actions">
+          <button class="btn-back" onclick="goStep(5)">← Back</button>
+          <button class="btn-gen" onclick="generateProposal()">Generate Proposal ↗</button>
+        </div>
+      </div>
+
+    </div><!-- /formArea -->
+
+    <!-- Generating state -->
+    <div class="gen-state" id="genState">
+      <div class="gen-spinner"></div>
+      <div class="gen-lbl">Drafting your proposal...</div>
+      <div class="gen-sub" id="genSub">Analyzing client needs</div>
+    </div>
+
+    <!-- Result area -->
+    <div class="result-area" id="resultArea">
+      <div class="export-bar">
+        <button class="btn-new" onclick="resetAgent()">← New proposal</button>
+        <div class="export-btns">
+          <button class="btn-exp" onclick="exportHTML()">Export HTML</button>
+          <button class="btn-exp primary" onclick="printProposal()">Print / PDF</button>
+        </div>
+      </div>
+
+      <div class="proposal-doc">
+        <div class="prop-header">
+          <div>
+            <div class="prop-prep">Prepared for</div>
+            <div class="prop-client" id="pClient">—</div>
+            <div class="prop-tag" id="pTier">Growth Package</div>
+          </div>
+          <div class="prop-meta" id="pMeta">—</div>
+        </div>
+        <div class="prop-accent-bar"></div>
+        <div class="prop-body" id="propBody"></div>
+        <div class="prop-footer">
+          <div class="footer-brand">Oswald Marketing · oswaldmarketing.com</div>
+          <div class="footer-contact" id="footerContact"></div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /shell -->
+</div><!-- /page -->
+
+<script>
+  const API = '/api/claude';
+
+  let cur = 1;
+  let selServices = [];
+  let selTierData = null;
+  let compData = [];
+  let manualComps = [];
+  let lastProposalData = null;
+
+  // ── Navigation ──
+  function goStep(n) {
+    document.getElementById('step' + cur).classList.remove('active');
+    cur = n;
+    document.getElementById('step' + cur).classList.add('active');
+    updateNav();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function updateNav() {
+    document.querySelectorAll('.step-pill').forEach((p, i) => {
+      p.classList.remove('active', 'done');
+      if (i + 1 === cur) p.classList.add('active');
+      else if (i + 1 < cur) p.classList.add('done');
+    });
+    document.querySelectorAll('.tab').forEach((t, i) => {
+      t.classList.remove('active', 'done');
+      if (i + 1 === cur) t.classList.add('active');
+      else if (i + 1 < cur) t.classList.add('done');
+    });
+  }
+
+  // ── Service chips ──
+  function toggleChip(el) {
+    const v = el.getAttribute('data-v');
+    if (el.classList.contains('sel')) {
+      el.classList.remove('sel');
+      selServices = selServices.filter(x => x !== v);
+    } else {
+      el.classList.add('sel');
+      selServices.push(v);
+    }
+  }
+
+  // ── Tier selection ──
+  function selTier(el, name, range, desc) {
+    document.querySelectorAll('.tier').forEach(t => t.classList.remove('sel'));
+    el.classList.add('sel');
+    selTierData = { name, range, desc };
+  }
+
+  // ── Competitor search ──
+  async function searchCompetitors() {
+    const query = document.getElementById('compSearchInput').value.trim();
+    if (!query) return;
+    const btn = document.getElementById('compSearchBtn');
+    btn.disabled = true;
+    document.getElementById('searchingIndicator').style.display = 'block';
+    document.getElementById('compResults').innerHTML = '';
+
+    const industry = document.getElementById('industry').value || 'businesses';
+    const location = document.getElementById('location').value || 'the local area';
+
+    const prompt = `You are a marketing strategist. Research competitors for the query: "${query}" for a client in ${industry} located in ${location}. Generate a realistic competitor analysis based on your knowledge of this market. Return ONLY a valid JSON array of 3-4 objects, no markdown, no explanation:
+[{"name":"Company Name","strength":"strong","summary":"2 sentence competitive insight on their digital marketing presence and gaps Oswald Marketing can exploit"}]
+strength must be one of: strong, moderate, weak`;
+
+    try {
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      const data = await res.json();
+      const text = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+      const clean = text.replace(/```json|```/g, '').trim();
+      compData = JSON.parse(clean);
+      renderCompResults();
+    } catch (e) {
+      document.getElementById('compResults').innerHTML =
+        '<div style="font-size:12px;color:var(--ow-muted);padding:8px 0;">Could not load results. Add competitors manually below.</div>';
+    }
+
+    btn.disabled = false;
+    document.getElementById('searchingIndicator').style.display = 'none';
+  }
+
+  function renderCompResults() {
+    const el = document.getElementById('compResults');
+    if (!compData.length) { el.innerHTML = ''; return; }
+    el.innerHTML = compData.map(c => `
+      <div class="comp-card">
+        <div class="comp-card-top">
+          <div class="comp-card-name">${escHtml(c.name)}</div>
+          <div class="comp-badge ${c.strength}">${c.strength === 'strong' ? 'Strong threat' : c.strength === 'weak' ? 'Low threat' : 'Moderate threat'}</div>
+        </div>
+        <div class="comp-card-text">${escHtml(c.summary)}</div>
+      </div>`).join('');
+  }
+
+  // ── Manual competitors ──
+  function addManualComp() {
+    const name = document.getElementById('manualCompName').value.trim();
+    const notes = document.getElementById('manualCompNotes').value.trim();
+    if (!name) return;
+    manualComps.push({ name, notes });
+    document.getElementById('manualCompName').value = '';
+    document.getElementById('manualCompNotes').value = '';
+    renderManualComps();
+  }
+
+  function removeManual(i) {
+    manualComps.splice(i, 1);
+    renderManualComps();
+  }
+
+  function renderManualComps() {
+    document.getElementById('manualCompList').innerHTML = manualComps.map((c, i) => `
+      <div class="manual-item">
+        <div>
+          <span style="font-weight:500;color:var(--ow-dark);">${escHtml(c.name)}</span>
+          ${c.notes ? `<span style="color:var(--ow-muted);margin-left:8px;">${escHtml(c.notes)}</span>` : ''}
+        </div>
+        <span class="manual-item-remove" onclick="removeManual(${i})">×</span>
+      </div>`).join('');
+  }
+
+  // ── Generate proposal ──
+  async function generateProposal() {
+    const vals = {
+      clientName: val('clientName') || 'the client',
+      contactName: val('contactName'),
+      contactEmail: val('contactEmail'),
+      industry: val('industry'),
+      location: val('location'),
+      website: val('website'),
+      serviceNotes: val('serviceNotes'),
+      painPoints: val('painPoints'),
+      goals: val('goals'),
+      context: val('context'),
+      deliverables: val('deliverables'),
+      tone: val('toneSelect'),
+      authorName: val('authorName'),
+      finalNotes: val('finalNotes'),
+      contractLength: val('contractLength'),
+      startDate: val('startDate'),
+    };
+
+    const allComps = [
+      ...compData.map(c => `${c.name} (${c.strength}): ${c.summary}`),
+      ...manualComps.map(c => `${c.name}${c.notes ? ': ' + c.notes : ''}`)
+    ];
+
+    const tierInfo = selTierData ? `${selTierData.name} ($${selTierData.range}/mo)` : 'custom';
+
+    document.getElementById('formArea').style.display = 'none';
+    document.getElementById('genState').classList.add('vis');
+
+    const labels = [
+      'Analyzing client needs', 'Researching competitors',
+      'Drafting executive summary', 'Building scope of work',
+      'Structuring investment overview', 'Finalizing next steps'
+    ];
+    let li = 0;
+    const iv = setInterval(() => {
+      li = (li + 1) % labels.length;
+      document.getElementById('genSub').textContent = labels[li];
+    }, 1600);
+
+    const prompt = `You are a senior strategist at Oswald Marketing, a digital marketing agency. Write a compelling sales proposal. Return ONLY valid JSON — no markdown, no backticks, no explanation.
+
+Client: ${vals.clientName}
+Contact: ${vals.contactName} (${vals.contactEmail})
+Website: ${vals.website}
+Industry: ${vals.industry}
+Location: ${vals.location}
+Services: ${selServices.join(', ')}${vals.serviceNotes ? ' — ' + vals.serviceNotes : ''}
+Pain points: ${vals.painPoints}
+Goals: ${vals.goals}
+Context: ${vals.context}
+Competitors: ${allComps.length ? allComps.join(' | ') : 'None provided'}
+Investment tier: ${tierInfo}
+Contract: ${vals.contractLength}
+Start: ${vals.startDate}
+Deliverables: ${vals.deliverables}
+Tone: ${vals.tone}
+Notes: ${vals.finalNotes}
+
+Return JSON with exactly these keys:
+{
+  "executiveSummary": "2-3 paragraphs referencing client by name, addressing pain points and goals, tone: ${vals.tone}",
+  "whyOswald": "2 short paragraphs on why Oswald Marketing is uniquely positioned for this client",
+  "scopeOfWork": ["5-7 specific scope items as strings"],
+  "deliverables": ["4-6 deliverable items as strings"],
+  "competitorInsight": "2-3 sentences summarizing competitive landscape and Oswald's advantage",
+  "investmentItems": [{"label": "string", "amount": "string"}],
+  "investmentTotal": "string",
+  "nextSteps": ["3 clear next step strings"],
+  "closingLine": "One powerful closing sentence"
+}`;
+
+    try {
+      const res = await fetch(API, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+      const data = await res.json();
+      const raw = (data.content || []).filter(c => c.type === 'text').map(c => c.text).join('');
+      const clean = raw.replace(/```json|```/g, '').trim();
+      const d = JSON.parse(clean);
+      lastProposalData = { vals, d };
+      clearInterval(iv);
+      renderProposal(vals, d);
+    } catch (e) {
+      clearInterval(iv);
+      document.getElementById('genState').classList.remove('vis');
+      document.getElementById('formArea').style.display = 'block';
+      alert('Error generating proposal. Please try again.\n' + e.message);
+    }
+  }
+
+  function renderProposal(vals, d) {
+    document.getElementById('genState').classList.remove('vis');
+
+    document.getElementById('pClient').textContent = vals.clientName;
+    document.getElementById('pTier').textContent = (selTierData ? selTierData.name : 'Custom') + ' Package';
+    document.getElementById('pMeta').innerHTML =
+      `Prepared by Oswald Marketing<br>${vals.authorName ? vals.authorName + '<br>' : ''}${new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}`;
+    document.getElementById('footerContact').textContent =
+      vals.contactName ? `Attn: ${vals.contactName}${vals.contactEmail ? ' · ' + vals.contactEmail : ''}` : '';
+
+    const allC = [
+      ...compData,
+      ...manualComps.map(c => ({ name: c.name, strength: 'moderate', summary: c.notes || '' }))
+    ];
+
+    document.getElementById('propBody').innerHTML = `
+      <div class="prop-section">
+        <div class="prop-sec-title">Executive summary</div>
+        <div class="prop-text">${safeParagraphs(d.executiveSummary)}</div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-sec-title">Why Oswald Marketing</div>
+        <div class="prop-text">${safeParagraphs(d.whyOswald)}</div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-sec-title">Services included</div>
+        <div class="tags">${selServices.map(s => `<span class="tag">${escHtml(s)}</span>`).join('')}</div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-sec-title">Scope of work</div>
+        ${(d.scopeOfWork || []).map(i => `<div class="check-row"><div class="check-dot"></div><div>${escHtml(i)}</div></div>`).join('')}
+      </div>
+      <div class="prop-section">
+        <div class="prop-sec-title">Key deliverables</div>
+        ${(d.deliverables || []).map(i => `<div class="check-row"><div class="check-dot"></div><div>${escHtml(i)}</div></div>`).join('')}
+      </div>
+      ${allC.length ? `
+      <div class="prop-section">
+        <div class="prop-sec-title">Competitive landscape</div>
+        <div class="prop-text" style="margin-bottom:12px;">${escHtml(d.competitorInsight || '')}</div>
+        <div class="comp-analysis-wrap">
+          ${allC.map(c => `
+          <div class="comp-analysis-row">
+            <div>
+              <div class="comp-row-name">${escHtml(c.name)}</div>
+              ${c.summary ? `<div class="comp-row-insight">${escHtml(c.summary)}</div>` : ''}
+            </div>
+            <div class="comp-badge ${c.strength || 'moderate'}">${c.strength === 'strong' ? 'Strong threat' : c.strength === 'weak' ? 'Low threat' : 'Moderate threat'}</div>
+          </div>`).join('')}
+        </div>
+      </div>` : ''}
+      <div class="prop-section">
+        <div class="prop-sec-title">Investment</div>
+        ${(d.investmentItems || []).map(i => `<div class="inv-row"><span>${escHtml(i.label)}</span><span>${escHtml(i.amount)}</span></div>`).join('')}
+        <div class="inv-total"><span>Monthly investment</span><span>${escHtml(d.investmentTotal || '')}</span></div>
+      </div>
+      <div class="prop-section">
+        <div class="prop-sec-title">Next steps</div>
+        ${(d.nextSteps || []).map((s, i) => `
+        <div class="check-row">
+          <div class="next-num">${i + 1}</div>
+          <div>${escHtml(s)}</div>
+        </div>`).join('')}
+      </div>
+      <div class="closing-box">
+        <div class="closing-text">"${escHtml(d.closingLine || '')}"</div>
+        <div class="closing-sig">— Oswald Marketing</div>
+      </div>
+    `;
+
+    document.getElementById('resultArea').classList.add('vis');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Export ──
+  function exportHTML() {
+    const docHtml = document.getElementById('proposal-doc-export') 
+      ? document.getElementById('proposal-doc-export').innerHTML
+      : document.querySelector('.proposal-doc').outerHTML;
+
+    const fullHtml = `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Oswald Marketing Proposal</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin: 0; background: #f4f7fb; }
+  .wrap { max-width: 760px; margin: 32px auto; padding: 0 16px 60px; }
+  ${getProposalCSS()}
+</style>
+</head>
+<body>
+<div class="wrap">
+  ${document.querySelector('.proposal-doc').outerHTML}
+</div>
+</body>
+</html>`;
+
+    const blob = new Blob([fullHtml], { type: 'text/html' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `oswald-proposal-${Date.now()}.html`;
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function printProposal() {
+    window.print();
+  }
+
+  function getProposalCSS() {
+    return `
+      .proposal-doc { background:#fff; border:1px solid #c8e8f5; border-radius:12px; overflow:hidden; }
+      .prop-header { background:#021233; padding:26px 30px; display:flex; justify-content:space-between; align-items:flex-start; }
+      .prop-prep { font-size:10px; color:rgba(255,255,255,0.4); text-transform:uppercase; letter-spacing:1.2px; margin-bottom:4px; }
+      .prop-client { font-size:22px; font-weight:500; color:#fff; }
+      .prop-tag { display:inline-block; margin-top:8px; background:#0d8cc3; color:#fff; font-size:10px; font-weight:500; padding:3px 12px; border-radius:20px; }
+      .prop-meta { text-align:right; font-size:11px; color:rgba(255,255,255,0.4); line-height:1.8; }
+      .prop-accent-bar { height:4px; background:linear-gradient(90deg,#0d8cc3,#2b3386); }
+      .prop-body { padding:28px 30px; }
+      .prop-section { margin-bottom:24px; }
+      .prop-sec-title { font-size:10px; font-weight:600; color:#0d8cc3; text-transform:uppercase; letter-spacing:1.3px; border-bottom:1px solid #c8e8f5; padding-bottom:6px; margin-bottom:12px; }
+      .prop-text { font-size:13px; color:#021233; line-height:1.78; }
+      .tags { display:flex; flex-wrap:wrap; gap:6px; }
+      .tag { background:#e3f5fc; border:1px solid #c8e8f5; color:#2b3386; font-size:11px; font-weight:500; padding:3px 12px; border-radius:20px; }
+      .check-row { display:flex; align-items:flex-start; gap:10px; padding:8px 0; border-bottom:1px solid #f0f5fb; font-size:13px; color:#021233; }
+      .check-row:last-child { border-bottom:none; }
+      .check-dot { width:18px; height:18px; border-radius:50%; background:#e3f5fc; border:1px solid #c8e8f5; display:flex; align-items:center; justify-content:center; flex-shrink:0; margin-top:2px; }
+      .check-dot::after { content:''; width:7px; height:7px; border-radius:50%; background:#0d8cc3; display:block; }
+      .inv-row { display:flex; justify-content:space-between; font-size:13px; color:#021233; padding:8px 0; border-bottom:1px solid #f0f5fb; }
+      .inv-total { background:#e3f5fc; border-radius:8px; padding:11px 14px; margin-top:6px; display:flex; justify-content:space-between; font-size:14px; font-weight:600; color:#021233; }
+      .comp-analysis-wrap { background:#f0f9fd; border-radius:8px; padding:14px; }
+      .comp-analysis-row { display:flex; justify-content:space-between; align-items:flex-start; padding:8px 0; border-bottom:1px solid #c8e8f5; }
+      .comp-analysis-row:last-child { border-bottom:none; }
+      .comp-row-name { font-size:13px; font-weight:500; color:#021233; }
+      .comp-row-insight { font-size:12px; color:#5a6a8a; margin-top:2px; line-height:1.5; }
+      .comp-badge { font-size:10px; padding:2px 9px; border-radius:10px; font-weight:500; }
+      .comp-badge.strong { background:#fde8e8; color:#9b2c2c; }
+      .comp-badge.moderate { background:#fef3cd; color:#856404; }
+      .comp-badge.weak { background:#d4edda; color:#155724; }
+      .next-num { width:20px; height:20px; border-radius:50%; background:#0d8cc3; color:#fff; font-size:11px; font-weight:600; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+      .closing-box { background:#021233; border-radius:8px; padding:18px 22px; margin-top:8px; }
+      .closing-text { font-size:13px; color:rgba(255,255,255,0.82); font-style:italic; line-height:1.65; }
+      .closing-sig { font-size:11px; color:#b5e9f6; margin-top:8px; font-weight:500; }
+      .prop-footer { background:#021233; padding:14px 30px; display:flex; justify-content:space-between; align-items:center; }
+      .footer-brand { font-size:12px; color:rgba(255,255,255,0.35); }
+      .footer-contact { font-size:11px; color:rgba(255,255,255,0.25); }
+    `;
+  }
+
+  // ── Reset ──
+  function resetAgent() {
+    document.getElementById('resultArea').classList.remove('vis');
+    document.getElementById('formArea').style.display = 'block';
+    cur = 1;
+    document.querySelectorAll('.step-panel').forEach(p => p.classList.remove('active'));
+    document.getElementById('step1').classList.add('active');
+    updateNav();
+    selServices = []; selTierData = null; compData = []; manualComps = [];
+    document.querySelectorAll('.chip').forEach(c => c.classList.remove('sel'));
+    document.querySelectorAll('.tier').forEach(t => t.classList.remove('sel'));
+    document.getElementById('compResults').innerHTML = '';
+    document.getElementById('manualCompList').innerHTML = '';
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // ── Helpers ──
+  function val(id) {
+    const el = document.getElementById(id);
+    return el ? el.value.trim() : '';
+  }
+
+  function escHtml(str) {
+    if (!str) return '';
+    return String(str)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;');
+  }
+
+  function safeParagraphs(str) {
+    if (!str) return '';
+    return str.split(/\n+/).filter(Boolean)
+      .map(p => `<p style="margin-bottom:10px;">${escHtml(p)}</p>`)
+      .join('');
+  }
+</script>
+
+<style media="print">
+  body { background: white; }
+  .page { padding: 0; }
+  .shell { box-shadow: none; border: none; }
+  .hdr, .tab-bar, #formArea, .gen-state, .export-bar { display: none !important; }
+  .result-area { display: block !important; padding: 0; background: white; }
+  .proposal-doc { border: none; box-shadow: none; }
+</style>
+</body>
+</html>
